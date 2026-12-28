@@ -1,0 +1,52 @@
+{
+    "version": "26.12r6496",
+    "description": "Light-weight Scintilla based text editor for Windows",
+    "homepage": "https://github.com/zufuliu/notepad4",
+    "license": "BSD-3-Clause",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zufuliu/notepad4/releases/download/v26.12r6496/Notepad4_zh-Hans_AVX512_v26.12r6496.zip",
+            "hash": "5a3b792543729768e8f86f2e7189d7ec818a4ed5eeede23fb74603c9f6a57a25"
+        }
+    },
+    "bin": "notepad4.exe",
+    "shortcuts": [
+        [
+            "Notepad4.exe",
+            "Notepad4"
+        ],
+        [
+            "matepath.exe",
+            "matepath"
+        ]
+    ],
+    "pre_install": [
+        "'Notepad4.ini', 'matepath.ini', 'Notepad4 DarkTheme.ini' | ForEach-Object {",
+        "    $persistPath = Join-Path $persist_dir $_",
+        "    $defaultPath = Join-Path $dir \"$_-default\"",
+        "    $targetPath = Join-Path $dir $_",
+        "    if (Test-Path -LiteralPath $persistPath -PathType Container) {",
+        "        Remove-Item -LiteralPath $persistPath -Recurse -Force",
+        "    }",
+        "    if (-not (Test-Path -LiteralPath $persistPath -PathType Leaf) -and (Test-Path -LiteralPath $defaultPath -PathType Leaf)) {",
+        "        Copy-Item -LiteralPath $defaultPath -Destination $targetPath",
+        "    }",
+        "}"
+    ],
+    "persist": [
+        "Notepad4.ini",
+        "matepath.ini",
+        "Notepad4 DarkTheme.ini"
+    ],
+    "checkver": {
+        "github": "https://github.com/zufuliu/notepad2",
+        "regex": "([\\d.]+r\\d+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zufuliu/notepad4/releases/download/v$version/Notepad4_zh-Hans_AVX512_v$version.zip"
+            }
+        }
+    }
+}
